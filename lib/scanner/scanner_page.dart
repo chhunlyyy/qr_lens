@@ -78,6 +78,9 @@ class QrLensScannerPage extends StatefulWidget {
 
   // ── Toggles ────────────────────────────────────────────────────────
 
+  /// Show/hide the automatic back button the app bar adds when the route can pop.
+  final bool showBackButton;
+
   /// Show/hide the torch toggle button (only visible on back camera).
   final bool showTorchButton;
 
@@ -203,6 +206,7 @@ class QrLensScannerPage extends StatefulWidget {
     ),
     this.appBarBuilder,
     // toggles
+    this.showBackButton = true,
     this.showTorchButton = true,
     this.showFlipButton = true,
     this.showHistoryButton = true,
@@ -985,6 +989,7 @@ class _QrLensScannerPageState extends State<QrLensScannerPage> with TickerProvid
 
   PreferredSizeWidget _appBar({required bool isBackCamera}) {
     return AppBar(
+      automaticallyImplyLeading: widget.showBackButton,
       backgroundColor: Colors.transparent,
       elevation: 0,
       title: widget.title,

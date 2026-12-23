@@ -1,3 +1,7 @@
+## 1.1.6
+
+- Add `showBackButton` to `QrLensScannerPage` (default `true`). Set it to `false` to hide the back button the default app bar adds automatically when the route can pop.
+
 ## 1.1.5
 
 - Fix iOS screenshot/gallery image scanning: use `dart:ui`-decoded `InputImage.fromBytes` with `bgra8888` as fallback when `fromFilePath` returns no barcodes. The fallback is guarded by try-catch to handle Android where `fromBytes` only supports YUV formats.
